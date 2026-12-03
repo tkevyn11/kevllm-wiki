@@ -1,20 +1,20 @@
 # kevllm-wiki
 
-**A local-first, CLI-first framework for turning documents into a private Markdown knowledge base.**
+**A local-first, CLI-first framework for building a Markdown knowledge base and making it searchable by AI agents through read-only MCP.**
 
-kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, while adding quality-gated document extraction, optional local OCR, explicit human review, local search, linking, validation, and rebuildable derived outputs.
+kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, with quality-gated document extraction, optional OCR, human review, linking, and validation. Since **v0.3.0**, it also provides a SQLite FTS5 index and **local read-only Model Context Protocol (MCP)** retrieval for Codex, Cursor, and other MCP-capable clients.
 
 > **Current release:** `v0.3.0`  
 > **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
-[Release notes](docs/RELEASE_NOTES_v0.2.0.md) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
+[MCP setup](docs/MCP.md) · [v0.3.0 release](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
 
 ---
 
 ## What it does
 
-kevllm-wiki provides a lightweight workflow for building and maintaining a local knowledge library without requiring a database, hosted vector store, or cloud LLM.
+kevllm-wiki provides a local knowledge workspace that does not require cloud hosting or a vector database. Its **optional SQLite FTS5 index** enables efficient retrieval through the built-in read-only MCP server. Source Markdown stays canonical; the index is rebuildable.
 
 ### Core capabilities
 
@@ -25,6 +25,8 @@ kevllm-wiki provides a lightweight workflow for building and maintaining a local
 - **Human review workflow** — low-confidence extracts stay non-canonical until explicitly approved.
 - **Nested notes** — organize `wiki/` into folders without losing search, validation, or linking.
 - **Portable provenance** — derived manifests use relative paths and content hashes rather than machine-specific absolute paths.
+- **Read-only MCP (v0.3.0)** — `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status` over a user-specified Markdown/Obsidian vault.
+- **SQLite FTS5 retrieval** — Porter and trigram search, incremental indexing, live freshness checks, include/exclude rules, and an optional verified restricted-replica workflow.
 - **Privacy-aware by design** — source files, user notes, temporary work, derived indexes, credentials, and OCR output are kept out of the framework's Git history.
 
 ---
@@ -94,6 +96,26 @@ See the full [Quickstart](docs/QUICKSTART.md).
 
 ---
 
+## MCP quickstart (v0.3.0)
+
+Install the package from a checkout (or install the published 0.3.0 package using your preferred distribution method). Index an existing Markdown/Obsidian vault into a database **outside that vault**:
+
+```bash
+llm-wiki index --vault /path/to/vault --db /path/to/wiki.sqlite
+```
+
+Start the local stdio MCP server with the same vault and index:
+
+```bash
+export LLM_WIKI_VAULT=/path/to/vault
+export LLM_WIKI_INDEX=/path/to/wiki.sqlite
+llm-wiki mcp
+```
+
+In PowerShell, set the environment variables with `$env:LLM_WIKI_VAULT` and `$env:LLM_WIKI_INDEX`. Configure your MCP client to launch `llm-wiki mcp` with those environment variables. The server advertises four read-only tools and **does not rebuild the index automatically**; run `llm-wiki index` again after changes (or schedule an incremental refresh separately).
+
+A verified allowlist-based subset can be created with `llm-wiki replica`. For full CLI arguments, Codex/Cursor examples, exclusion rules, and SQLite requirements, see **[MCP setup](docs/MCP.md)**.
+
 ## Quality-gated ingestion
 
 The original ingest behavior remains available:
@@ -158,7 +180,7 @@ Approval is explicit, provenance is preserved, and repeated/conflicting decision
 
 ## CLI
 
-The v0.2 command surface is:
+The v0.3.0 CLI preserves the v0.2 commands and adds `index`, `mcp`, and `replica`:
 
 ```text
 init
@@ -235,12 +257,21 @@ Implemented:
 - safer framework/workspace separation
 - CI, packaging, contribution, security, and release documentation
 
+### v0.3.0 — SQLite FTS5 + read-only MCP
+
+Implemented:
+
+- Incremental indexing of Markdown vaults into rebuildable SQLite FTS5 (Porter and trigram)
+- Read-only local stdio MCP with four retrieval/status tools
+- Configurable indexed folders and live eligibility/freshness checks
+- Verified restricted-replica generation and retrieval
+- Backward compatibility with the v0.2 CLI
+
 ### Deferred / future
 
-Intentionally outside the v0.2 MVP:
+Not part of v0.3.0:
 
 - OCR for image-only DOCX/PPTX
-- MCP retrieval
 - vector/semantic search
 - GBrain/Semantica-style intelligence layers
 - web or TUI interfaces
@@ -266,6 +297,7 @@ Examples include:
 ## Documentation
 
 - [Quickstart](docs/QUICKSTART.md)
+- [MCP and SQLite FTS5](docs/MCP.md)
 - [User guide](docs/USER_GUIDE.md)
 - [CLI specification](docs/CLI_SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -288,7 +320,7 @@ Run the test suite:
 pytest -q
 ```
 
-The v0.2.0 release was validated with **90 passing tests**, package builds, clean-wheel installation, CLI smoke testing, and GitHub Actions on Python 3.11 and 3.12.
+The v0.2.0 release was validated with 90 passing tests. For v0.3.0, the release integration reported **96 passing Windows tests**, a clean wheel installation, and passing GitHub Actions test/package jobs on Ubuntu with Python 3.11 and 3.12. This public repository is reusable independently of any personal KevBrain vault.
 
 ---
 
