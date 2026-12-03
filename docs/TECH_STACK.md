@@ -20,9 +20,9 @@
 
 ## Search Approach
 
-- **Phase 1 default**: local in-process keyword search over markdown files.
-- **Ranking**: simple relevance score (title/frontmatter/body weighting).
-- **Scope**: no embeddings, no vector index, no external search service.
+- **File search**: `llm-wiki search` scans canonical Markdown in the library. That v0.2 command is unchanged.
+- **Derived FTS5 index**: `llm-wiki index` writes a SQLite cache using Porter unicode61 and trigram tokenizers. `llm-wiki mcp` serves that cache read-only. The database is not the source of truth.
+- **Scope**: no embeddings and no hosted search service. See [MCP.md](MCP.md).
 
 ## Testing and Quality
 
@@ -50,9 +50,9 @@
 - Prefer standard library unless a third-party package adds clear value.
 - Avoid introducing infrastructure dependencies during MVP.
 
-## Not Included in Phase 1
+## Not Included in the Markdown source of truth
 
-- Database engines (SQLite/Postgres as primary source of truth).
+- SQLite is a derived index only. It is not the canonical note store.
 - pgvector or any embedding-first architecture.
 - Graph databases or graph traversal infrastructure.
 - Heavy frontend frameworks.

@@ -46,6 +46,9 @@ derived/   rebuildable indexes and extraction output (not canonical)
 | `query` | Print a local answer from matching notes, with citations. `--save` writes a `query-*` note. |
 | `lint` | Same structural checks as `check`, plus warnings for orphan notes and missing summaries. |
 | `review` | List, show, approve, or reject `review` extracts. Approval is the only way those extracts become notes. |
+| `index` | Build or refresh a SQLite FTS5 cache. Does not start MCP. |
+| `mcp` | Serve that cache read-only over local stdio. |
+| `replica` | Build a verified restricted replica from an approved plain-text export. |
 
 `wiki/index.md` and `wiki/log.md` are not listed as notes. Notes in subfolders are included by `list`, `search`, `open`, `query`, `check`, `lint`, and `link`. Initialize a knowledge workspace outside this framework checkout. `init` exits 2 if you point it at the package source tree, unless you pass `--allow-framework-root`.
 

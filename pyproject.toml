@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-wiki"
-version = "0.2.0"
-description = "Local-first CLI personal knowledge library"
+version = "0.3.0"
+description = "Local-first CLI knowledge library with a read-only SQLite FTS5 MCP server"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -21,6 +21,8 @@ dependencies = [
   "PyYAML>=6.0.0",
   "pypdf>=4.0.0",
   "python-docx>=1.1.0",
+  "mcp>=2.3.0",
+  "pathspec>=1.1.1",
 ]
 
 [project.optional-dependencies]
@@ -43,3 +45,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"llm_wiki.knowledge" = ["default.toml"]

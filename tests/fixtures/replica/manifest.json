@@ -1,0 +1,27 @@
+{
+  "manifest_version": "2",
+  "export_format": "plain-text-v1",
+  "manifest_id": "m3-synthetic-plain-v1",
+  "source_revision": "synthetic-plain-export-fixture-2026-01-01",
+  "approval_status": "approved",
+  "approval_record": "operator:m3-synthetic-plain-fixture",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "policy": {
+    "deny_by_default": true,
+    "allow_embedded_assets": false,
+    "allow_external_links": false,
+    "require_content_digest_match": true
+  },
+  "entries": [
+    {
+      "record_id": "demo-alpha",
+      "path": "20-knowledge/synthetic/plain/demo-alpha.md",
+      "record_file": "records/demo-alpha.txt",
+      "title": "Demo Alpha",
+      "content_sha256": "be5a9ecf3573c8e88b9820c498884425770b2a069162f43939743b09b38aae72",
+      "source_reference": "fixture:plain-text-v1",
+      "sensitivity": "educational-synthetic",
+      "approval_status": "approved"
+    }
+  ]
+}
