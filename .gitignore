@@ -58,6 +58,12 @@ cookies.json
 *.sqlite
 *.sqlite3
 *.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Local indexer overrides. Never commit machine paths.
+overrides.local.toml
 
 # Editor and OS local state
 .vscode/

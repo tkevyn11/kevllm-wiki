@@ -168,5 +168,66 @@ def lint(
     commands.cmd_lint(library=library, strict=strict)
 
 
+@app.command("index")
+def index_vault_cmd(
+    vault: str = typer.Option(..., "--vault", help="Markdown or Obsidian vault root."),
+    db: str = typer.Option(..., "--db", help="SQLite index path. Must not live inside the vault."),
+    config: str | None = typer.Option(None, "--config", help="TOML include/exclude and limit file."),
+    rebuild: bool = typer.Option(False, "--rebuild", help="Rebuild the index from scratch."),
+    wait: float = typer.Option(0, "--wait", help="Seconds to wait for another writer to finish."),
+) -> None:
+    """Build or refresh the SQLite FTS5 index. Does not start MCP."""
+    from llm_wiki.knowledge.cli import main_index
+
+    argv = ["--vault", vault, "--db", db, "--wait", str(wait)]
+    if config:
+        argv.extend(["--config", config])
+    if rebuild:
+        argv.append("--rebuild")
+    raise typer.Exit(main_index(argv))
+
+
+@app.command("mcp")
+def mcp_cmd(
+    synthetic: bool = typer.Option(False, "--synthetic", help="Serve the built-in demo index."),
+    replica_vault: str | None = typer.Option(None, "--replica-vault"),
+    replica_index: str | None = typer.Option(None, "--replica-index"),
+    replica_manifest: str | None = typer.Option(None, "--replica-manifest"),
+    replica_config: str | None = typer.Option(None, "--replica-config"),
+) -> None:
+    """Serve the read-only knowledge MCP server on stdio."""
+    from llm_wiki.knowledge.cli import main_mcp
+
+    argv: list[str] = []
+    if synthetic:
+        argv.append("--synthetic")
+    if replica_vault:
+        argv.extend(["--replica-vault", replica_vault])
+    if replica_index:
+        argv.extend(["--replica-index", replica_index])
+    if replica_manifest:
+        argv.extend(["--replica-manifest", replica_manifest])
+    if replica_config:
+        argv.extend(["--replica-config", replica_config])
+    main_mcp(argv)
+
+
+@app.command("replica")
+def replica_cmd(
+    export: str = typer.Option(..., "--export", help="Approved plain-text export directory."),
+    manifest: str = typer.Option(..., "--manifest", help="Allowlist manifest JSON."),
+    replica: str = typer.Option(..., "--replica", help="New replica vault directory."),
+    db: str = typer.Option(..., "--db", help="New SQLite path outside the replica vault."),
+    config: str | None = typer.Option(None, "--config"),
+) -> None:
+    """Build a verified restricted replica from an approved plain-text export."""
+    from llm_wiki.knowledge.cli import main_replica_build
+
+    argv = ["--export", export, "--manifest", manifest, "--replica", replica, "--db", db, "--rebuild"]
+    if config:
+        argv.extend(["--config", config])
+    raise typer.Exit(main_replica_build(argv))
+
+
 if __name__ == "__main__":
     app()

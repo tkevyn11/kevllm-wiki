@@ -251,3 +251,34 @@ llm-wiki review reject <review-id> [--library PATH]
 - `review reject` writes no note. The raw copy and the extracted text stay in place.
 - Decisions are appended to `derived/extraction/manifests/review.jsonl` with relative paths and the source sha256. Repeating the same decision exits `0` and does not create another note. The opposite decision exits `3`.
 - A missing review id exits `4`. Unreadable metadata, a source-hash mismatch, or text that fails the quality gate exits `3`.
+
+## Command: `index`
+
+Build or refresh the derived SQLite FTS5 index. This does not start MCP and does not change canonical notes.
+
+```bash
+llm-wiki index --vault PATH --db PATH [--config PATH] [--rebuild] [--wait SECONDS]
+```
+
+Exit `0` prints a JSON summary. Exit `2` means the database path is inside the vault or FTS5 support is missing. Exit `1` means the index write failed. Exit `75` means another writer holds the lock.
+
+## Command: `mcp`
+
+Serve the read-only stdio MCP server. It does not create or refresh the database.
+
+```bash
+llm-wiki mcp [--synthetic]
+llm-wiki mcp --replica-vault PATH --replica-index PATH --replica-manifest PATH [--replica-config PATH]
+```
+
+Vault and index paths come from `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX` unless replica or synthetic mode is selected. Exit `2` means the mode flags are incomplete or FTS5 support is missing.
+
+## Command: `replica`
+
+Build a verified restricted replica from an approved plain-text export.
+
+```bash
+llm-wiki replica --export PATH --manifest PATH --replica PATH --db PATH [--config PATH]
+```
+
+Exit `0` prints JSON including `"verified": true`. Exit `2` means the export, manifest, or output paths were refused.

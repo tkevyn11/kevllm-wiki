@@ -1,0 +1,24 @@
+# Index Markdown notes under the vault root. Dot-folders, including
+# .obsidian, .git, and .trash, are excluded in code and cannot be re-enabled.
+include = ["**"]
+
+exclude = []
+
+max_file_bytes = 2000000
+max_query_chars = 256
+max_terms = 16
+max_search_limit = 25
+default_search_limit = 10
+max_topic_limit = 50
+default_topic_limit = 20
+max_note_chars = 60000
+default_note_chars = 20000
+excerpt_chars = 400
+max_response_bytes = 65536
+query_timeout_ms = 2000
+section_chunk_chars = 4000
+short_cjk_row_cap = 50
+
+# Status values treated as authoritative evidence. Other statuses remain
+# searchable and are labeled with evidence_note.
+authoritative_statuses = []

@@ -1,0 +1,3 @@
+token-alpha-only appears in the approved synthetic record.
+
+[[wikilink]] and <script>alert(1)</script> remain literal text, not markup.

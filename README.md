@@ -4,8 +4,8 @@
 
 kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, while adding quality-gated document extraction, optional local OCR, explicit human review, local search, linking, validation, and rebuildable derived outputs.
 
-> **Current release:** `v0.2.0`  
-> **Status:** Generic Framework MVP — **COMPLETE**  
+> **Current release:** `v0.3.0`  
+> **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
 [Release notes](docs/RELEASE_NOTES_v0.2.0.md) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
@@ -172,7 +172,12 @@ check
 query
 lint
 review
+index
+mcp
+replica
 ```
+
+`search` remains the file keyword search from v0.2. `index` builds a separate SQLite FTS5 index. `mcp` serves that index read-only. `replica` builds a verified restricted subset. See [MCP](docs/MCP.md).
 
 See [docs/CLI_SPEC.md](docs/CLI_SPEC.md) for the command contract and exit-code behavior.
 

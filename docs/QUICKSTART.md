@@ -64,6 +64,16 @@ llm-wiki review approve <review-id>
 
 The library flag is uppercase `-C` / `--library`. `-c` is not accepted.
 
+## 5) Index and serve MCP
+
+The keyword `search` command does not use SQLite. The FTS5 index is a separate cache, and it must not live inside the vault:
+
+```bash
+llm-wiki index --vault . --db ../wiki.sqlite --rebuild
+```
+
+Set `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX`, then run `llm-wiki mcp`. The tools are `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status`. See [MCP.md](MCP.md).
+
 ## If something fails
 
 - Exit `2` and `Input not found`: the file or folder path is wrong.
@@ -71,4 +81,4 @@ The library flag is uppercase `-C` / `--library`. `-c` is not accepted.
 - Exit `4` and `Target not found`: the note id or path does not resolve.
 - Exit `3` and `Check failed`: fix frontmatter, duplicate ids, or broken wiki links.
 
-See [USER_GUIDE.md](USER_GUIDE.md), [CLI_SPEC.md](CLI_SPEC.md), and [PRIVACY.md](PRIVACY.md).
+See [USER_GUIDE.md](USER_GUIDE.md), [CLI_SPEC.md](CLI_SPEC.md), [MCP.md](MCP.md), and [PRIVACY.md](PRIVACY.md).
