@@ -1,0 +1,83 @@
+{
+  "name": "KevLLM Wiki — Local AI Knowledge Base",
+  "name_fallback": "KevLLM Wiki Local Knowledge Base",
+  "tagline": "Your knowledge. Your machine. Your AI agents.",
+  "summary": "Your knowledge. Your machine. Your AI agents. KevLLM Wiki keeps a Markdown library on your computer and lets your agent search it without changing the notes.",
+  "description": "Your notes stay on your computer as ordinary Markdown. KevLLM Wiki installs the official local software, builds a library you choose, and lets your agent search it through a read-only local server.\n\nHow it works: you approve each install, each new library, and each document before it is kept. The search file sits outside the notes folder. Four read-only tools find a note, open it, list a topic, and report whether the search file is current.\n\nA Cursor desktop session on Windows with Python 3.12 used all four tools. The server reported software 0.3.0, a healthy index, zero stale files, and the synthetic source note. Thirteen inspected file hashes stayed unchanged. The Codex setup is written down and has not had that same desktop test.\n\nThe index does not refresh itself. Optional text recognition is not part of this skill. A hosted chat can still see a note if your own agent sends tool results to it.",
+  "audiences": [
+    {
+      "niche": "People with a folder of Markdown notes",
+      "short": "Note keepers",
+      "pitch": "Search that folder from an agent without sending the files to a hosted index.",
+      "try": "Search my local Markdown notes for the project decision."
+    },
+    {
+      "niche": "People starting a private library",
+      "short": "New library",
+      "pitch": "Create the library, add a document, and review the note before it is kept.",
+      "try": "Start a local library and add one synthetic note."
+    }
+  ],
+  "technical_details": "Package name llm-wiki, software 0.3.0, skill 1.0.0. Python 3.11 or 3.12 on Windows or Linux. The agent installs a pinned wheel only after you agree, creates a library you name, indexes the wiki folder into a SQLite file outside that folder, and starts a local read-only server. Cursor on Windows with Python 3.12 called search_knowledge, get_note, search_by_topic, and get_knowledge_status. The Codex configuration is documented and was not desktop-tested. No paid marketplace tools.",
+  "sample_input": "Install KevLLM Wiki and retrieve the synthetic note sample-paper.",
+  "sample_output": "The note sample-paper says: Distributed systems notes for a synthetic example. The index reports zero stale files.",
+  "usage_example": "Ask before installing. Create a library in a folder you name, ingest one document, index the wiki folder, then ask for the note by its id.",
+  "faq": [
+    {
+      "question": "Does this upload my notes?",
+      "answer": "No. Search stays on your machine. A hosted chat can still see text if your own agent sends tool results to it."
+    },
+    {
+      "question": "Do I need a paid add-on?",
+      "answer": "No. The listing is free and does not use paid marketplace tools."
+    }
+  ],
+  "use_cases": [
+    "Search a local Markdown folder from Cursor",
+    "Build a new library and review a document before keeping the note"
+  ],
+  "pricing_type": "free",
+  "skill_version": "1.0.0",
+  "software_version": "0.3.0",
+  "tags": [
+    "agents-orchestration",
+    "technical-documentation",
+    "productivity"
+  ],
+  "primary_category": "agents-orchestration",
+  "features": [
+    "Keeps your notes on your computer as ordinary Markdown files",
+    "Turns documents into notes and waits for you to approve them",
+    "Lets your agent search those notes without editing them",
+    "Checks that the library and its search file are healthy"
+  ],
+  "keywords": [
+    "kevllm wiki",
+    "local knowledge base",
+    "markdown notes",
+    "obsidian",
+    "read-only search"
+  ],
+  "requirements": [
+    "Python 3.11 or 3.12",
+    "Windows or Linux"
+  ],
+  "optional_requirements": [],
+  "nothing_needed": false,
+  "requirement_note": "Cursor was tested on Windows with Python 3.12. Codex is documented only. macOS and Python 3.13 or newer were not verified. Optional OCR is not part of this skill.",
+  "compatibility_note": "Verified in Cursor on Windows with Python 3.12. The Codex setup is documented and was not desktop-tested. macOS and Python 3.13 or newer were not verified.",
+  "known_limitations": "A Cursor desktop session on Windows with Python 3.12 called all four read-only tools. The server reported software 0.3.0, a healthy index, zero stale files, and the synthetic note. Thirteen inspected file hashes stayed unchanged. The Codex setup is documented and was not given that desktop test. macOS and Python 3.13 or newer were not verified. Ubuntu CI covered Python 3.11 and 3.12 for the software tests. The index does not refresh itself. Version 0.3.0 is not on PyPI. A hosted chat model can receive note text when the user's own client sends tool results to it.",
+  "support_method": "Public project issues. Do not attach private notes, vault excerpts, or credentials.",
+  "permissions": {
+    "tools": ["terminal", "file_read", "file_write", "network", "env_vars"],
+    "hosts": ["github.com", "pypi.org", "files.pythonhosted.org"],
+    "file_scopes": [
+      "the library directory the user names",
+      "a SQLite file outside that directory",
+      "an MCP client config file only when the user asks"
+    ],
+    "notes": "Network access is only for installing the pinned wheel and its Python dependencies. Note text is not uploaded. Environment variables are local paths, not API keys."
+  },
+  "agensi_tools": [],
+  "external_links_in_buyer_fields": false
+}
