@@ -1,0 +1,88 @@
+# Index and read-only MCP
+
+Indexing and serving are separate. The server does not refresh the database on startup and cannot edit notes, write the index, or run commands.
+
+Ask before creating the database or editing a client config.
+
+## Build the index outside the library
+
+From the library directory created in [library.md](library.md), index the canonical `wiki/` folder and put the database outside that folder:
+
+```bash
+llm-wiki index --vault wiki --db ../wiki.sqlite --rebuild
+```
+
+`--db` must not live inside `--vault`. The command exits 2 and prints `refusing to write inside the vault` when it does. Omit `--rebuild` to refresh incrementally. Keep the `.sqlite` file and its `-wal` and `-shm` sidecars out of Git.
+
+Indexing the library root instead of `wiki/` also indexes `raw/` and can give the same note id two documents. `get_note` then withholds the note instead of choosing one. A local smoke test on 0.3.0 confirmed `get_note` for `sample-paper` succeeds when `--vault` is `wiki/` and fails closed when the vault is the whole library.
+
+`wiki/index.md` and `wiki/log.md` are not notes in `llm-wiki list`, but the indexer still reads them. A search hit named `index` can be that framework file. Retrieve the user's note by its own note id.
+
+For an existing Markdown or Obsidian folder, pass that folder as `--vault` and put `--db` in a parent directory the user approves. The walker always skips `.obsidian`, `.git`, `.trash`, and every other dot-folder.
+
+Environment variables, when the user wants them set:
+
+- `LLM_WIKI_VAULT` — the vault directory
+- `LLM_WIKI_INDEX` — the SQLite path outside that directory
+- `LLM_WIKI_CONFIG` — optional TOML include and exclude rules
+
+These values are local paths. Do not print them into a ticket or a remote form. Older `KEVBRAIN_VAULT`, `KEVBRAIN_INDEX`, and `KEVBRAIN_CONFIG` names are accepted aliases. Prefer the `LLM_WIKI_*` names for new setups.
+
+A note can set `llm_wiki_index: false` to opt out. Notes that match private-key, token, or assigned-password patterns are not served.
+
+## Four read-only tools
+
+| Tool | Purpose |
+|---|---|
+| `search_knowledge` | Keyword search. Results include status and an evidence note. |
+| `get_note` | One note by note id or vault-relative path. |
+| `search_by_topic` | Notes by tag, folder domain, or type. |
+| `get_knowledge_status` | Coverage, skipped files, and stale files. |
+
+Draft, review, and deferred notes can appear in search, and the evidence note says when a status is not authoritative. Stale, deleted, excluded, sensitive, and opted-out notes are not served.
+
+After any edit to a note, run `llm-wiki index` again. `get_knowledge_status` reports stale files until that refresh. A healthy index reports `stale_files` of 0.
+
+`llm-wiki mcp --synthetic` serves a built-in in-memory demo and ignores vault and database paths. Use it only to confirm the client can see the four tools. It is not the user's library.
+
+## Codex
+
+Replace the paths. Do not point this at a directory the user did not name.
+
+```toml
+[mcp_servers.llm-wiki]
+command = "llm-wiki"
+args = ["mcp"]
+
+[mcp_servers.llm-wiki.env]
+LLM_WIKI_VAULT = "/path/to/vault"
+LLM_WIKI_INDEX = "/path/to/wiki.sqlite"
+```
+
+If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and use `args = ["-m", "llm_wiki.knowledge"]`.
+
+## Cursor
+
+```json
+{
+  "mcpServers": {
+    "llm-wiki": {
+      "type": "stdio",
+      "command": "llm-wiki",
+      "args": ["mcp"],
+      "env": {
+        "LLM_WIKI_VAULT": "/path/to/vault",
+        "LLM_WIKI_INDEX": "/path/to/wiki.sqlite"
+      }
+    }
+  }
+}
+```
+
+On Windows PowerShell, set the variables for a terminal session with `$env:LLM_WIKI_VAULT` and `$env:LLM_WIKI_INDEX`.
+
+These two configurations are documented by the 0.3.0 project. They were not each exercised as a full desktop-agent session by this skill package.
+
+## Restricted replica
+
+`llm-wiki replica` builds a new vault from an approved plain-text export and an allowlist manifest. Unapproved records are refused. The replica database must not live inside the replica vault or the export directory. Skip this unless the user explicitly asks.
