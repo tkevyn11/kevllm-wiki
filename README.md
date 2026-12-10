@@ -8,7 +8,16 @@ kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth
 > **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
+[![Available free on Agensi](https://img.shields.io/badge/Agensi-available%20free-0B6E4F?style=flat-square)](https://www.agensi.io/skills/kevllm-wiki-local-ai-knowledge-base)
+
 [MCP setup](docs/MCP.md) · [v0.3.0 release](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
+
+## Available free
+
+KevLLM Wiki is free of charge on GitHub and on Agensi.
+
+- **GitHub** is the source of truth. Release [v0.3.0](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0) includes the installable wheel and source archive. This version is not published on PyPI.
+- **Agensi** distributes the free agent skill [KevLLM Wiki — Local AI Knowledge Base](https://www.agensi.io/skills/kevllm-wiki-local-ai-knowledge-base). The skill teaches an agent how to install and operate this software. It does not replace the repository.
 
 ---
 

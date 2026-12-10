@@ -29,6 +29,16 @@ Summary:
 
 Your knowledge. Your machine. Your AI agents. KevLLM Wiki keeps a Markdown library on your computer and lets your agent search it without changing the notes.
 
+Description (498 characters, the text live on Agensi):
+
+Your knowledge. Your machine. Your AI agents.
+
+KevLLM Wiki is an open-source, local-first knowledge system that turns your documents into a searchable Markdown library. It connects your knowledge to AI agents through a read-only MCP server powered by SQLite FTS5.
+
+Keep control of your files without relying on proprietary knowledge hosting. Verified with Cursor on Windows using Python 3.12.
+
+Your library stays local, but hosted AI models may receive retrieved text through your chosen AI client.
+
 What it does:
 
 - Keeps your notes on your computer as ordinary Markdown files
