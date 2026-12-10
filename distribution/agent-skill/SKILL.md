@@ -55,4 +55,4 @@ Read [references/privacy.md](references/privacy.md) before indexing a real libra
 
 ## License
 
-The skill text and the software are MIT. Copyright (c) 2026 tkevyn11. The full notice is [LICENSE](LICENSE).
+The skill text and the software are MIT. Copyright (c) 2026 tkevyn11. The full notice is [LICENSE.txt](LICENSE.txt).

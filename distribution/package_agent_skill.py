@@ -23,7 +23,7 @@ FIXED_TIME = (2026, 12, 3, 0, 0, 0)
 ALLOWED_URL = "https://github.com/tkevyn11/kevllm-wiki/releases/download/v0.3.0/llm_wiki-0.3.0-py3-none-any.whl"
 WHEEL_SHA256 = "ba244c12ca75a8335b9f51768c1e2fe486592f22f4a7d00000e6e4c9cd448024"
 EXPECTED = [
-    "LICENSE",
+    "LICENSE.txt",
     "SKILL.md",
     "references/install.md",
     "references/library.md",
@@ -63,6 +63,10 @@ def main() -> int:
     )
     if present != EXPECTED:
         fail(findings, f"skill files {present} != {EXPECTED}")
+    accepted = {".md", ".txt", ".json", ".yaml", ".yml"}
+    for name in present:
+        if Path(name).suffix.lower() not in accepted:
+            fail(findings, f"extension not accepted by Agensi MCP: {name}")
 
     skill_text = []
     file_rows = []
