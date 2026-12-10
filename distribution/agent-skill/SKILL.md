@@ -25,7 +25,11 @@ Do not install OCR models. Do not call any paid external tool. Do not run `pip i
 
 ## What has been verified
 
-The 0.3.0 software tests passed on Windows with Python 3.12 and, in the public project CI, on Ubuntu with Python 3.11 and 3.12. Documented client configuration exists for Codex and Cursor. This skill does not claim macOS, Python 3.13 or newer, or an end-to-end test inside every agent product.
+Software 0.3.0 passed its test suite on Windows with Python 3.12 and, in public CI, on Ubuntu with Python 3.11 and 3.12.
+
+A Cursor desktop session on Windows with Python 3.12 called `get_knowledge_status`, `search_knowledge`, `get_note`, and `search_by_topic`. The server reported version 0.3.0, a healthy index, and zero stale files. The retrieved note matched the synthetic source. All 13 inspected file hashes were unchanged, so retrieval did not modify the library.
+
+The Codex configuration in [references/mcp.md](references/mcp.md) is documented and has not had that desktop test. This skill does not claim macOS, Python 3.13 or newer, or any other agent product.
 
 ## Procedure
 

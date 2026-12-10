@@ -35,11 +35,16 @@ A note can set `llm_wiki_index: false` to opt out. Notes that match private-key,
 | Tool | Purpose |
 |---|---|
 | `search_knowledge` | Keyword search. Results include status and an evidence note. |
-| `get_note` | One note by note id or vault-relative path. |
+| `get_note` | One note by note id, or by a path relative to the indexed vault. |
 | `search_by_topic` | Notes by tag, folder domain, or type. |
 | `get_knowledge_status` | Coverage, skipped files, and stale files. |
 
-Draft, review, and deferred notes can appear in search, and the evidence note says when a status is not authoritative. Stale, deleted, excluded, sensitive, and opted-out notes are not served.
+Pass exactly one identifier to `get_note`:
+
+- `note_id` is the id in the note frontmatter, such as `sample-paper`.
+- `path` is relative to the indexed vault. When that vault is `wiki/`, use `sample-paper.md`. Do not prefix `wiki/`, because that folder is already the vault root.
+
+Search results include an evidence note. Draft, review, and deferred notes can appear, and that note says the status is not authoritative. Do not treat them as finished. Stale, deleted, excluded, sensitive, and opted-out notes are not served.
 
 After any edit to a note, run `llm-wiki index` again. `get_knowledge_status` reports stale files until that refresh. A healthy index reports `stale_files` of 0.
 
@@ -81,7 +86,7 @@ If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and 
 
 On Windows PowerShell, set the variables for a terminal session with `$env:LLM_WIKI_VAULT` and `$env:LLM_WIKI_INDEX`.
 
-These two configurations are documented by the 0.3.0 project. They were not each exercised as a full desktop-agent session by this skill package.
+Cursor on Windows with Python 3.12 has called all four tools against a synthetic library. The server reported version 0.3.0, a healthy index, and zero stale files. The retrieved text matched the source note, and the inspected library hashes did not change. The Codex block above is the documented setup and has not had that desktop test.
 
 ## Restricted replica
 

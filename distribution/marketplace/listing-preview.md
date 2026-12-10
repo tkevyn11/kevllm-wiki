@@ -46,7 +46,7 @@ Requirements:
 - Python 3.11 or 3.12
 - Windows or Linux
 
-Requirement note: Codex and Cursor have documented setups. macOS and Python 3.13 or newer were not verified. Optional OCR is not part of this skill.
+Requirement note: Cursor was tested on Windows with Python 3.12. Codex is documented only. macOS and Python 3.13 or newer were not verified. Optional OCR is not part of this skill.
 
 Permissions:
 
@@ -57,7 +57,7 @@ Permissions:
 
 Limitations:
 
-The software tests covered Windows with Python 3.12 and Ubuntu CI with Python 3.11 and 3.12. Codex and Cursor configuration is documented, not certified by a full desktop session in this package. The search index does not refresh itself. There is no PyPI package for 0.3.0. A hosted chat model can still receive a note if the user's own MCP client sends tool results to it.
+A Cursor desktop session on Windows with Python 3.12 called all four read-only tools. The server reported software 0.3.0, a healthy index, zero stale files, and the synthetic note. Thirteen inspected file hashes stayed unchanged. The Codex setup is documented and was not given that desktop test. macOS and Python 3.13 or newer were not verified. Ubuntu CI covered Python 3.11 and 3.12 for the software tests. The search index does not refresh itself. There is no PyPI package for 0.3.0. A hosted chat model can still receive a note if the user's own MCP client sends tool results to it.
 
 Support: Public project issues. Do not attach private notes, vault excerpts, or credentials.
 
