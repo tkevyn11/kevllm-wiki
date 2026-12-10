@@ -1,0 +1,49 @@
+{
+  "name": "KevLLM Wiki — Local AI Knowledge Base",
+  "name_fallback": "KevLLM Wiki Local Knowledge Base",
+  "tagline": "Your knowledge. Your machine. Your AI agents.",
+  "summary": "Your knowledge. Your machine. Your AI agents. KevLLM Wiki keeps a Markdown library on your computer and lets your agent search it without changing the notes.",
+  "pricing_type": "free",
+  "skill_version": "1.0.0",
+  "software_version": "0.3.0",
+  "tags": [
+    "agents-orchestration",
+    "technical-documentation",
+    "productivity"
+  ],
+  "primary_category": "agents-orchestration",
+  "features": [
+    "Keeps your notes on your computer as ordinary Markdown files",
+    "Turns documents into notes and waits for you to approve them",
+    "Lets your agent search those notes without editing them",
+    "Checks that the library and its search file are healthy"
+  ],
+  "keywords": [
+    "kevllm wiki",
+    "local knowledge base",
+    "markdown notes",
+    "obsidian",
+    "read-only search"
+  ],
+  "requirements": [
+    "Python 3.11 or 3.12",
+    "Windows or Linux"
+  ],
+  "optional_requirements": [],
+  "nothing_needed": false,
+  "requirement_note": "Codex and Cursor have documented setups. macOS and Python 3.13 or newer were not verified. Optional OCR is not part of this skill.",
+  "known_limitations": "Windows Python 3.12 and Ubuntu Python 3.11 and 3.12 were tested. Codex and Cursor setups are documented, not certified by a full desktop session here. The index does not refresh itself. Version 0.3.0 is not on PyPI. A hosted chat model can receive note text when the user's own client sends tool results to it.",
+  "support_method": "Public project issues. Do not attach private notes, vault excerpts, or credentials.",
+  "permissions": {
+    "tools": ["terminal", "file_read", "file_write", "network", "env_vars"],
+    "hosts": ["github.com", "pypi.org", "files.pythonhosted.org"],
+    "file_scopes": [
+      "the library directory the user names",
+      "a SQLite file outside that directory",
+      "an MCP client config file only when the user asks"
+    ],
+    "notes": "Network access is only for installing the pinned wheel and its Python dependencies. Note text is not uploaded. Environment variables are local paths, not API keys."
+  },
+  "agensi_tools": [],
+  "external_links_in_buyer_fields": false
+}
