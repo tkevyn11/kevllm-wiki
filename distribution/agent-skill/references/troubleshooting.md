@@ -13,6 +13,10 @@ Ask before retrying a command that writes files.
 | 4 | `Target not found` | The note id or path does not resolve. Run `llm-wiki list`. |
 | 75 | `index writer is busy` | Another index process holds the database. Wait and retry once. |
 
+## MCP reports `index_missing`
+
+The server does not create the database. Check whether the client passed vault and index paths. `llm-wiki doctor --vault PATH --index PATH` prints the resolved paths and document count. If `reason` is `paths_unconfigured`, set `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX` or start MCP with `--vault` and `--index`. If `reason` is `index_file_missing`, run `llm-wiki index`.
+
 ## Search finds nothing
 
 `llm-wiki search` reads Markdown files. `search_knowledge` reads the SQLite index. After ingest, build or refresh the index before expecting the MCP tools to see a new note.

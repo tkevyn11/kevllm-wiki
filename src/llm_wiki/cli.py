@@ -190,6 +190,8 @@ def index_vault_cmd(
 @app.command("mcp")
 def mcp_cmd(
     synthetic: bool = typer.Option(False, "--synthetic", help="Serve the built-in demo index."),
+    vault: str | None = typer.Option(None, "--vault", help="Vault root for normal mode."),
+    index: str | None = typer.Option(None, "--index", help="SQLite index path for normal mode."),
     replica_vault: str | None = typer.Option(None, "--replica-vault"),
     replica_index: str | None = typer.Option(None, "--replica-index"),
     replica_manifest: str | None = typer.Option(None, "--replica-manifest"),
@@ -201,6 +203,10 @@ def mcp_cmd(
     argv: list[str] = []
     if synthetic:
         argv.append("--synthetic")
+    if vault:
+        argv.extend(["--vault", vault])
+    if index:
+        argv.extend(["--index", index])
     if replica_vault:
         argv.extend(["--replica-vault", replica_vault])
     if replica_index:
@@ -210,6 +216,22 @@ def mcp_cmd(
     if replica_config:
         argv.extend(["--replica-config", replica_config])
     main_mcp(argv)
+
+
+@app.command("doctor")
+def doctor_cmd(
+    vault: str | None = typer.Option(None, "--vault", help="Vault root to inspect."),
+    index: str | None = typer.Option(None, "--index", help="SQLite index path to inspect."),
+) -> None:
+    """Report resolved vault/index paths and whether the index can be opened."""
+    from llm_wiki.knowledge.cli import main_doctor
+
+    argv: list[str] = []
+    if vault:
+        argv.extend(["--vault", vault])
+    if index:
+        argv.extend(["--index", index])
+    raise typer.Exit(main_doctor(argv))
 
 
 @app.command("replica")

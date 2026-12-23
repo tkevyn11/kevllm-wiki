@@ -72,7 +72,7 @@ def test_cli_help_keeps_v02_commands() -> None:
     assert result.exit_code == 0, result.output
     for cmd in ("init", "ingest", "list", "search", "open", "summarize", "link", "check", "query", "lint"):
         assert cmd in result.output
-    for cmd in ("index", "mcp", "replica"):
+    for cmd in ("index", "mcp", "replica", "doctor"):
         assert cmd in result.output
 
 
@@ -107,6 +107,72 @@ def test_index_and_four_tools(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     assert any(item["note_id"] == "beta" for item in _payload(topic)["results"])
     assert _payload(status)["stale_files"] == 0
     assert _payload(status)["documents"] == 2
+
+
+def test_stdio_cli_paths_work_without_client_env(tmp_path: Path) -> None:
+    vault = tmp_path / "vault"
+    _note(vault, "notes/alpha.md", "clipathnote appears only in alpha.")
+    database = tmp_path / "index.sqlite"
+    index_vault(vault, database, rebuild=True)
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "llm_wiki.knowledge", "--vault", str(vault), "--index", str(database)],
+        env=_child_env(),
+        cwd=str(tmp_path),
+    )
+
+    async def run():
+        async with Client(params) as client:
+            status = await client.call_tool("get_knowledge_status", {})
+            found = await client.call_tool("search_knowledge", {"query": "clipathnote"})
+            return status, found
+
+    status, found = anyio.run(run)
+    assert _payload(status)["index_missing"] is False
+    assert _payload(found)["results"][0]["note_id"] == "alpha"
+
+
+def test_stdio_missing_paths_explain_unconfigured_client(tmp_path: Path) -> None:
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "llm_wiki.knowledge"],
+        env=_child_env(),
+        cwd=str(tmp_path),
+    )
+
+    async def run():
+        async with Client(params) as client:
+            status = await client.call_tool("get_knowledge_status", {})
+            search = await client.call_tool("search_knowledge", {"query": "clipathnote"})
+            return status, search
+
+    status, search = anyio.run(run)
+    status_payload = _payload(status)
+    search_payload = _payload(search)
+    assert status_payload["index_missing"] is True
+    assert status_payload["reason"] == "paths_unconfigured"
+    assert search_payload["error"] == "index_missing"
+    assert search_payload["reason"] == "paths_unconfigured"
+    assert "LLM_WIKI_VAULT" in search_payload["hint"]
+    assert "LLM_WIKI_INDEX" in search_payload["hint"]
+
+
+def test_doctor_reports_resolved_paths_without_note_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    vault = tmp_path / "vault"
+    _note(vault, "notes/alpha.md", "doctorsecretnote must not appear in doctor output.")
+    database = tmp_path / "index.sqlite"
+    index_vault(vault, database, rebuild=True)
+    monkeypatch.setenv("LLM_WIKI_VAULT", str(vault))
+    monkeypatch.setenv("LLM_WIKI_INDEX", str(database))
+    from llm_wiki.knowledge.cli import main_doctor
+
+    assert main_doctor([]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["index_missing"] is False
+    assert report["documents"] == 1
+    assert "doctorsecretnote" not in json.dumps(report)
 
 
 def test_stdio_client_retrieves_sample_note(tmp_path: Path) -> None:

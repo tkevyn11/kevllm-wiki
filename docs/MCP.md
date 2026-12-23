@@ -75,6 +75,14 @@ llm-wiki mcp
 
 `KEVBRAIN_VAULT`, `KEVBRAIN_INDEX`, and `KEVBRAIN_CONFIG` are accepted aliases for existing private launchers.
 
+Some MCP clients start the process without the configured environment table. Pass the same paths as CLI flags so retrieval does not depend on that table:
+
+```bash
+llm-wiki mcp --vault /path/to/vault --index /path/to/wiki.sqlite
+```
+
+`index_missing` does not always mean the SQLite file was deleted. `get_knowledge_status` and search errors include `reason`: `paths_unconfigured`, `index_file_missing`, or `index_unreadable`. `llm-wiki doctor` prints the resolved paths and document count without note text.
+
 ### Tools
 
 All four tools are read-only:
@@ -95,14 +103,14 @@ Add a server to the user's Codex config. Replace the paths. Do not point this at
 ```toml
 [mcp_servers.llm-wiki]
 command = "llm-wiki"
-args = ["mcp"]
+args = ["mcp", "--vault", "/path/to/vault", "--index", "/path/to/wiki.sqlite"]
 
 [mcp_servers.llm-wiki.env]
 LLM_WIKI_VAULT = "/path/to/vault"
 LLM_WIKI_INDEX = "/path/to/wiki.sqlite"
 ```
 
-If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and use `args = ["-m", "llm_wiki.knowledge"]`.
+If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and use `args = ["-m", "llm_wiki.knowledge", "--vault", "/path/to/vault", "--index", "/path/to/wiki.sqlite"]`.
 
 ## Cursor
 
@@ -112,7 +120,7 @@ If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and 
     "llm-wiki": {
       "type": "stdio",
       "command": "llm-wiki",
-      "args": ["mcp"],
+      "args": ["mcp", "--vault", "/path/to/vault", "--index", "/path/to/wiki.sqlite"],
       "env": {
         "LLM_WIKI_VAULT": "/path/to/vault",
         "LLM_WIKI_INDEX": "/path/to/wiki.sqlite"

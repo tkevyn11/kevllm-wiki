@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -113,6 +114,55 @@ def main_search(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _apply_normal_paths(vault: Path | None, index_path: Path | None) -> None:
+    if vault is not None:
+        os.environ["LLM_WIKI_VAULT"] = str(vault)
+    if index_path is not None:
+        os.environ["LLM_WIKI_INDEX"] = str(index_path)
+
+
+def main_doctor(argv: list[str] | None = None) -> int:
+    """Print resolved vault/index paths and index health. Does not print note text."""
+    parser = argparse.ArgumentParser(prog="llm-wiki doctor")
+    parser.add_argument("--vault", type=Path)
+    parser.add_argument("--index", type=Path)
+    args = parser.parse_args(argv)
+    _apply_normal_paths(args.vault, args.index)
+    settings = load_settings()
+    report: dict[str, object] = {
+        "vault_configured": settings.vault is not None,
+        "index_configured": settings.index_path is not None,
+        "vault_exists": bool(settings.vault is not None and settings.vault.is_dir()),
+        "index_exists": bool(settings.index_path is not None and settings.index_path.is_file()),
+        "cwd": str(Path.cwd()),
+        "documents": None,
+        "index_missing": True,
+    }
+    if settings.vault is not None:
+        report["vault"] = str(settings.vault)
+    if settings.index_path is not None:
+        report["index"] = str(settings.index_path)
+    if (
+        settings.vault is not None
+        and settings.index_path is not None
+        and settings.vault.is_dir()
+        and settings.index_path.is_file()
+    ):
+        try:
+            context = OutputContext.from_vault(settings.vault)
+            connection = connect_readonly(settings.index_path, context)
+        except (OSError, ValueError) as exc:
+            report["open_error"] = type(exc).__name__
+        else:
+            try:
+                report["documents"] = connection.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+                report["index_missing"] = False
+            finally:
+                connection.close()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["index_missing"] is False else 1
+
+
 def main_mcp(argv: list[str] | None = None) -> None:
     _configure_logging()
     parser = argparse.ArgumentParser(prog="llm-wiki mcp")
@@ -121,6 +171,8 @@ def main_mcp(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Serve the built-in in-memory demo index. Vault and database paths are ignored.",
     )
+    parser.add_argument("--vault", type=Path, help="Vault root for normal mode.")
+    parser.add_argument("--index", type=Path, help="SQLite index path for normal mode.")
     parser.add_argument("--replica-vault", type=Path, help="Verified restricted replica vault root.")
     parser.add_argument("--replica-index", type=Path, help="Verified restricted replica SQLite index.")
     parser.add_argument("--replica-manifest", type=Path, help="Allowlist manifest for the replica.")
@@ -130,9 +182,17 @@ def main_mcp(argv: list[str] | None = None) -> None:
         value is not None
         for value in (args.replica_vault, args.replica_index, args.replica_manifest, args.replica_config)
     )
+    normal_paths_requested = args.vault is not None or args.index is not None
     if args.synthetic and replica_requested:
         print("refusing mixed synthetic and replica mode", file=sys.stderr)
         raise SystemExit(2)
+    if normal_paths_requested and (args.synthetic or replica_requested):
+        print("normal-mode --vault/--index cannot be combined with synthetic or replica mode", file=sys.stderr)
+        raise SystemExit(2)
+    if (args.vault is None) != (args.index is None):
+        print("normal mode requires both --vault and --index", file=sys.stderr)
+        raise SystemExit(2)
+    _apply_normal_paths(args.vault, args.index)
     if args.synthetic:
         enable_synthetic_mode()
     elif replica_requested:

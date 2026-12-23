@@ -114,11 +114,38 @@ def _failure(exc: Exception) -> dict:
     return {"error": "query_failed"}
 
 
-def _missing() -> dict:
+def missing_index_details() -> dict[str, str]:
+    """Explain why the read-only server could not open an index."""
+    settings = load_settings()
+    if settings.vault is None or settings.index_path is None:
+        return {
+            "reason": "paths_unconfigured",
+            "hint": (
+                "Set LLM_WIKI_VAULT and LLM_WIKI_INDEX, or start the server with "
+                "--vault and --index. The server does not create the database."
+            ),
+        }
+    if not settings.index_path.is_file():
+        return {
+            "reason": "index_file_missing",
+            "hint": (
+                f"The configured index file is missing. Run {identity.INDEX_COMMAND} to build it. "
+                "The server does not create it."
+            ),
+        }
     return {
-        "error": "index_missing",
-        "hint": f"Run {identity.INDEX_COMMAND} to build the local database. The server does not create it.",
+        "reason": "index_unreadable",
+        "hint": (
+            "The configured index could not be opened read-only. "
+            "Run llm-wiki doctor to inspect the resolved paths."
+        ),
     }
+
+
+def _missing() -> dict:
+    payload = {"error": "index_missing"}
+    payload.update(missing_index_details())
+    return payload
 
 
 def build_server() -> MCPServer:
@@ -230,7 +257,7 @@ def build_server() -> MCPServer:
             with open_service() as (_settings, service):
                 if service is None:
                     capabilities = assert_fts_capabilities()
-                    return {
+                    payload = {
                         "index_missing": True,
                         "documents": 0,
                         "stale_files": None,
@@ -238,6 +265,8 @@ def build_server() -> MCPServer:
                         "tokenizers": capabilities["tokenizers"],
                         "server_version": __version__,
                     }
+                    payload.update(missing_index_details())
+                    return payload
                 return service.get_knowledge_status()
         except (QueryTimeout, FileNotFoundError, sqlite3.Error) as exc:
             return _failure(exc)

@@ -268,10 +268,21 @@ Serve the read-only stdio MCP server. It does not create or refresh the database
 
 ```bash
 llm-wiki mcp [--synthetic]
+llm-wiki mcp --vault PATH --index PATH
 llm-wiki mcp --replica-vault PATH --replica-index PATH --replica-manifest PATH [--replica-config PATH]
 ```
 
-Vault and index paths come from `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX` unless replica or synthetic mode is selected. Exit `2` means the mode flags are incomplete or FTS5 support is missing.
+Vault and index paths come from `--vault` and `--index`, or from `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX`, unless replica or synthetic mode is selected. Exit `2` means the mode flags are incomplete or FTS5 support is missing.
+
+## Command: `doctor`
+
+Report whether the vault and index paths resolve and whether the database can be opened read-only. Does not print note text.
+
+```bash
+llm-wiki doctor [--vault PATH] [--index PATH]
+```
+
+Exit `0` means the index opened. Exit `1` means the index is missing or unreadable.
 
 ## Command: `replica`
 

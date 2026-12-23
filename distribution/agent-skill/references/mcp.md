@@ -28,6 +28,8 @@ Environment variables, when the user wants them set:
 
 These values are local paths. Do not print them into a ticket or a remote form. Older `KEVBRAIN_VAULT`, `KEVBRAIN_INDEX`, and `KEVBRAIN_CONFIG` names are accepted aliases. Prefer the `LLM_WIKI_*` names for new setups.
 
+If a client starts MCP without those environment variables, pass `--vault` and `--index` on `llm-wiki mcp`. `llm-wiki doctor` reports whether the index opened.
+
 A note can set `llm_wiki_index: false` to opt out. Notes that match private-key, token, or assigned-password patterns are not served.
 
 ## Four read-only tools
