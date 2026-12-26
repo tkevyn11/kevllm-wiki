@@ -6,7 +6,7 @@ Status: **not published**. The v0.3.0 release and its checksum remain unchanged.
 
 - Local stdio MCP accepts explicit `--vault` and `--index` arguments; these override environment paths and solve clients that omit environment configuration.
 - `llm-wiki doctor --vault PATH --index PATH` reports resolved paths and index document count, without printing note bodies. Keep its local path output private.
-- Missing index responses distinguish unconfigured paths, missing files and unreadable indexes.
+- Missing index responses distinguish unconfigured paths, missing files and unreadable indexes. Doctor and normal MCP handle corrupt or incompatible-schema indexes without returning note content, modifying note or database content, or leaking local paths in tool results.
 - The first-run documentation uses a disposable fictional note, canonical `wiki/` indexing and a checksum-verified release wheel. Version 0.3.0 users retain the environment-only setup.
 - Package and MCP server version: 0.3.1. Agent skill candidate: 1.1.0, to be submitted only after software publication and separate review.
 

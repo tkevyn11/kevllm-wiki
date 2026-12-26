@@ -5,7 +5,7 @@ Do not create a tag or release until candidate CI, independent review, and deskt
 Candidate wheel was built on Linux Python 3.12 using build 1.6.1, setuptools 84.2.1 and wheel 0.48.0, with SOURCE_DATE_EPOCH=1798250400. Retain the exact artifact and verify before publication.
 
 ```text
-a3e0797bd2752df278be89475a34bfa81b65e24930f67cb80d1dc17bb910f3dc  llm_wiki-0.3.1-py3-none-any.whl
+93f2b550b9bea0b72a3371e2139bb644cd5b8db40efe9cbd76550181ff04a0a0  llm_wiki-0.3.1-py3-none-any.whl
 ```
 
 The installer candidate references the intended release asset only and is not usable before publication. Do not replace the digest with a placeholder or attach a differently hashed wheel. Rebuild after material source changes and reconcile the digest and skill package before proceeding.

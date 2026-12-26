@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -295,3 +296,56 @@ def test_llm_wiki_index_command(tmp_path: Path) -> None:
     payload = json.loads(result.output)
     assert payload["documents"] == 1
     assert database.is_file()
+
+
+@pytest.mark.parametrize("bad_kind", ["corrupt", "empty", "wrong_version"])
+def test_unreadable_index_doctor_and_mcp_are_safe(tmp_path: Path, bad_kind: str) -> None:
+    vault = tmp_path / "vault"
+    _note(vault, "notes/alpha.md", "private-looking fictional marker")
+    database = tmp_path / "index.sqlite"
+    if bad_kind == "corrupt":
+        database.write_bytes(b"not a sqlite database")
+    elif bad_kind == "empty":
+        sqlite3.connect(database).close()
+    else:
+        index_vault(vault, database, rebuild=True)
+        with sqlite3.connect(database) as connection:
+            connection.execute("UPDATE meta SET value='unexpected' WHERE key='schema_version'")
+        connection.close()
+    # SQLite may create ephemeral WAL sidecars in read-only mode; the index
+    # content and canonical note must not change.
+    before = {database: database.read_bytes(), vault / "notes/alpha.md": (vault / "notes/alpha.md").read_bytes()}
+
+    import subprocess
+    result = subprocess.run(
+        [sys.executable, "-m", "llm_wiki.cli", "doctor", "--vault", str(vault), "--index", str(database)],
+        env=_child_env(), cwd=tmp_path, capture_output=True, text=True,
+    )
+    assert result.returncode == 1, result.stderr
+    report = json.loads(result.stdout)
+    assert report["reason"] == "index_unreadable"
+    assert report["index_missing"] is True
+    assert report["documents"] is None
+    assert "private-looking fictional marker" not in result.stdout
+
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "llm_wiki.cli", "mcp", "--vault", str(vault), "--index", str(database)],
+        env=_child_env(),
+        cwd=str(tmp_path),
+    )
+    async def run():
+        async with Client(params) as client:
+            return [
+                _payload(await client.call_tool("get_knowledge_status", {})),
+                _payload(await client.call_tool("search_knowledge", {"query": "marker"})),
+                _payload(await client.call_tool("get_note", {"note_id": "alpha"})),
+                _payload(await client.call_tool("search_by_topic", {"topic": "demo"})),
+            ]
+    results = anyio.run(run)
+    assert results[0]["index_missing"] is True
+    assert all(item["reason"] == "index_unreadable" for item in results)
+    assert all(item["error"] == "index_missing" for item in results[1:])
+    assert str(tmp_path) not in json.dumps(results)
+    assert "private-looking fictional marker" not in json.dumps(results)
+    assert all(path.read_bytes() == data for path, data in before.items())
