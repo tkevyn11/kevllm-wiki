@@ -4,20 +4,19 @@
 
 kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, with quality-gated document extraction, optional OCR, human review, linking, and validation. Since **v0.3.0**, it also provides a SQLite FTS5 index and **local read-only Model Context Protocol (MCP)** retrieval for Codex, Cursor, and other MCP-capable clients.
 
-> **Current published release:** `v0.3.0`  
-> **Development candidate:** `v0.3.1` (not published)  
+> **Current published release:** `v0.3.1`  
 > **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
 [![Available free on Agensi](https://img.shields.io/badge/Agensi-available%20free-0B6E4F?style=flat-square)](https://www.agensi.io/skills/kevllm-wiki-local-ai-knowledge-base)
 
-[MCP setup](docs/MCP.md) · [v0.3.0 release](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
+[MCP setup](docs/MCP.md) · [v0.3.1 release](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.1) · [Quickstart](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md)
 
 ## Available free
 
 KevLLM Wiki is free of charge on GitHub and on Agensi.
 
-- **GitHub** is the source of truth. Release [v0.3.0](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0) includes the installable wheel and source archive. This version is not published on PyPI.
+- **GitHub** is the source of truth. Release [v0.3.1](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.1) includes the installable wheel and source archive. This version is not published on PyPI.
 - **Agensi** distributes the free agent skill [KevLLM Wiki — Local AI Knowledge Base](https://www.agensi.io/skills/kevllm-wiki-local-ai-knowledge-base). The skill teaches an agent how to install and operate this software. It does not replace the repository.
 
 ---
@@ -76,15 +75,15 @@ Deleting `derived/` must never destroy canonical knowledge.
 
 ## Quickstart
 
-For a first run, follow the [v0.3.0 synthetic retrieval walkthrough](docs/FIRST_RUN.md). It uses the released, checksum-verified wheel, a disposable library, and a fictional note. No existing vault is needed.
+For a first run, follow the [v0.3.1 synthetic retrieval walkthrough](docs/FIRST_RUN_v0.3.1.md). It uses the released, checksum-verified wheel, a disposable library, and a fictional note. No existing vault is needed.
 
 See the [Quickstart](docs/QUICKSTART.md) for source installation and normal library operations. Keep your knowledge workspace in a **separate directory** from the framework checkout.
 
 ---
 
-## MCP quickstart (v0.3.0)
+## MCP quickstart (v0.3.1)
 
-Install the [v0.3.0 release wheel](docs/FIRST_RUN.md) or use the exact `v0.3.0` tag. This release is not on PyPI. Index an existing Markdown/Obsidian vault into a database **outside that vault**:
+Install the [v0.3.1 release wheel](docs/FIRST_RUN_v0.3.1.md) or use the exact `v0.3.1` tag. This release is not on PyPI. Index an existing Markdown/Obsidian vault into a database **outside that vault**:
 
 ```bash
 llm-wiki index --vault /path/to/vault --db /path/to/wiki.sqlite
@@ -102,7 +101,7 @@ In PowerShell, set the environment variables with `$env:LLM_WIKI_VAULT` and `$en
 
 A verified allowlist-based subset can be created with `llm-wiki replica`. For full CLI arguments, Codex/Cursor examples, exclusion rules, and SQLite requirements, see **[MCP setup](docs/MCP.md)**.
 
-The 0.3.1 candidate adds explicit local MCP path flags and `llm-wiki doctor`; see [candidate release notes](docs/RELEASE_NOTES_v0.3.1.md). Do not install an unreleased tag or wheel URL.
+Version 0.3.1 adds explicit local MCP path flags and `llm-wiki doctor`; see [release notes](docs/RELEASE_NOTES_v0.3.1.md). Native Cursor Desktop on Windows was verified; Codex Desktop was not. For v0.3.0 users, retain the [historical first-run guide](docs/FIRST_RUN.md).
 
 ## Quality-gated ingestion
 
