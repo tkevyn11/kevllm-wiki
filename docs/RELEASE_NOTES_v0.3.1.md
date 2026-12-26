@@ -15,3 +15,5 @@ No automatic writes to the knowledge vault; no hosted search service. The releas
 ## Release verification
 
 The published wheel was independently downloaded and its SHA-256 matched the tested artifact: `93f2b550b9bea0b72a3371e2139bb644cd5b8db40efe9cbd76550181ff04a0a0`. Windows/Linux CI passed with 102 tests. Native Windows Cursor Desktop retrieval passed with an unchanged fictional note hash. Codex Desktop was not verified. See [first run](FIRST_RUN_v0.3.1.md).
+
+When the Cursor project server is connected but its tools are missing from an agent chat, reload the enabled project server, fully restart Cursor, reopen the disposable project, and start a fresh local agent chat. This resolved the observed Windows desktop namespace issue without touching global settings.
