@@ -75,7 +75,7 @@ llm-wiki mcp
 
 `KEVBRAIN_VAULT`, `KEVBRAIN_INDEX`, and `KEVBRAIN_CONFIG` are accepted aliases for existing private launchers.
 
-**Development branch only:** the explicit `mcp --vault ... --index ...` flags, `doctor` command and detailed status reasons below are present on `main` after the v0.3.0 release, not in the tagged wheel. Released v0.3.0 users must use the environment variables above; see the [Windows Cursor walkthrough](FIRST_RUN.md). Some MCP clients start the process without the configured environment table. Pass the same paths as CLI flags so retrieval does not depend on that table:
+**Version 0.3.1 candidate only:** explicit `mcp --vault ... --index ...` flags, `doctor` and detailed status reasons below are not in the v0.3.0 tagged wheel. Released v0.3.0 users must use the environment variables above; see the [Windows Cursor walkthrough](FIRST_RUN.md). Some MCP clients start the process without the configured environment table. Pass the same paths as CLI flags so retrieval does not depend on that table:
 
 ```bash
 llm-wiki mcp --vault /path/to/vault --index /path/to/wiki.sqlite
@@ -98,7 +98,7 @@ Results include status and an evidence note. Draft, review, and deferred notes c
 
 ## Codex
 
-The following command-line flag configuration is for the development branch on `main`. For the released v0.3.0 wheel, use `args = ["mcp"]` plus the environment table shown below. The release's Codex configuration is documented but was not desktop-tested.
+The following command-line flag configuration is for the v0.3.1 candidate. For the released v0.3.0 wheel, use `args = ["mcp"]` plus the environment table shown below. The release's Codex configuration is documented but was not desktop-tested.
 
 Add a server to the user's Codex config. Replace the paths. Do not point this at a vault you do not intend the model to read.
 
@@ -116,7 +116,7 @@ If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and 
 
 ## Cursor
 
-The configuration below uses development-branch arguments. For the released v0.3.0 wheel, use the environment-only [Windows Cursor configuration](FIRST_RUN.md#4-connect-cursor-to-the-local-server). Do not pass the development-only flags to the tagged wheel.
+The configuration below uses v0.3.1 candidate arguments. For the released v0.3.0 wheel, use the environment-only [Windows Cursor configuration](FIRST_RUN.md#4-connect-cursor-to-the-local-server). Do not pass the v0.3.1-only flags to the tagged wheel.
 
 ```json
 {

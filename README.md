@@ -4,7 +4,8 @@
 
 kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, with quality-gated document extraction, optional OCR, human review, linking, and validation. Since **v0.3.0**, it also provides a SQLite FTS5 index and **local read-only Model Context Protocol (MCP)** retrieval for Codex, Cursor, and other MCP-capable clients.
 
-> **Current release:** `v0.3.0`  
+> **Current published release:** `v0.3.0`  
+> **Development candidate:** `v0.3.1` (not published)  
 > **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
@@ -100,6 +101,8 @@ llm-wiki mcp
 In PowerShell, set the environment variables with `$env:LLM_WIKI_VAULT` and `$env:LLM_WIKI_INDEX`. Configure your MCP client to launch `llm-wiki mcp` with those environment variables. The server advertises four read-only tools and **does not rebuild the index automatically**; run `llm-wiki index` again after changes (or schedule an incremental refresh separately).
 
 A verified allowlist-based subset can be created with `llm-wiki replica`. For full CLI arguments, Codex/Cursor examples, exclusion rules, and SQLite requirements, see **[MCP setup](docs/MCP.md)**.
+
+The 0.3.1 candidate adds explicit local MCP path flags and `llm-wiki doctor`; see [candidate release notes](docs/RELEASE_NOTES_v0.3.1.md). Do not install an unreleased tag or wheel URL.
 
 ## Quality-gated ingestion
 

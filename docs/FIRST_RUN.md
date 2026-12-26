@@ -26,7 +26,7 @@ if ($LASTEXITCODE -ne 0) { throw "Installation failed. Stop here." }
 & $cli --help
 ```
 
-The checksum is published in the [v0.3.0 release notes](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0). The package is not on PyPI, although pip obtains dependencies from there. If the download or checksum fails, stop. Alternatively, install the exact `v0.3.0` Git tag using [Quickstart](QUICKSTART.md#1-install-the-framework). Do not assume that the newer main branch has the same command surface.
+The checksum is published in the [v0.3.0 release notes](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.0). The package is not on PyPI, although pip obtains dependencies from there. If the download or checksum fails, stop. Alternatively, install the exact `v0.3.0` Git tag using [Quickstart](QUICKSTART.md#1-install-the-framework). Do not assume that the newer development candidate 0.3.1 has the same command surface. Its explicit MCP path flags and doctor are not supported by the released 0.3.0 wheel.
 
 ## 2. Create the fictional library
 

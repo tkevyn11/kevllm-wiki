@@ -116,7 +116,7 @@ def test_stdio_cli_paths_work_without_client_env(tmp_path: Path) -> None:
     index_vault(vault, database, rebuild=True)
     params = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "llm_wiki.knowledge", "--vault", str(vault), "--index", str(database)],
+        args=["-m", "llm_wiki.cli", "mcp", "--vault", str(vault), "--index", str(database)],
         env=_child_env(),
         cwd=str(tmp_path),
     )
@@ -129,6 +129,7 @@ def test_stdio_cli_paths_work_without_client_env(tmp_path: Path) -> None:
 
     status, found = anyio.run(run)
     assert _payload(status)["index_missing"] is False
+    assert _payload(status)["server_version"] == "0.3.1"
     assert _payload(found)["results"][0]["note_id"] == "alpha"
 
 
@@ -168,7 +169,7 @@ def test_doctor_reports_resolved_paths_without_note_text(
     monkeypatch.setenv("LLM_WIKI_INDEX", str(database))
     from llm_wiki.knowledge.cli import main_doctor
 
-    assert main_doctor([]) == 0
+    assert main_doctor(["--vault", str(vault), "--index", str(database)]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["index_missing"] is False
     assert report["documents"] == 1
