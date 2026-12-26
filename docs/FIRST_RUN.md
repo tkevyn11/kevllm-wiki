@@ -1,6 +1,6 @@
 # First run: v0.3.0 synthetic retrieval (Windows + Cursor)
 
-This walkthrough installs the released software and indexes one fictional note in a disposable local library. It does not need your real notes, existing MCP configuration or any paid marketplace tools. Cursor desktop on Windows with Python 3.12 was previously tested for the release; the documented Codex setup was not desktop-tested. Ubuntu CI covered Python 3.11/3.12; macOS and Python 3.13+ were not verified. This walkthrough is not a new desktop test.
+This walkthrough installs the released software and indexes one fictional note in a disposable local library. It does not need your real notes, existing MCP configuration or any paid marketplace tools. Cursor desktop on Windows with Python 3.12 was previously tested for the release; the documented Codex setup was not desktop-tested. Ubuntu CI covered Python 3.11/3.12; macOS and Python 3.13+ were not verified. The exact example below was independently smoke-tested with the checksum-verified v0.3.0 wheel on Linux/Python 3.12.16, including installation, indexing and local stdio MCP retrieval. This is not a new Windows/Cursor desktop test.
 
 If you found KevLLM Wiki through Agensi, connecting and signing in to the Agensi MCP loads the skill instructions. The local Python software and local stdio MCP server still need setup. A browser-only agent without access to your machine cannot do the local steps.
 
@@ -53,7 +53,7 @@ Set-Location $library
 & $cli open sample-paper
 ```
 
-Ingest once. The CLI should show the sample and create `library/wiki/sample-paper.md`; `library/raw/sample-paper.md` preserves the original fictional source.
+Ingest once. The `open` command may launch your default file viewer; if your environment has no viewer, open the canonical Markdown directly in an editor or run `Get-Content (Join-Path $library 'wiki\sample-paper.md')`. The CLI should show the sample and create `library/wiki/sample-paper.md`; `library/raw/sample-paper.md` preserves the original fictional source.
 
 ## 3. Build the local index
 
@@ -84,7 +84,7 @@ Ask the agent:
 
 > Check the local knowledge index status. Search my local knowledge for distributed systems, then retrieve the matching original canonical Markdown note using the local MCP tool. Show me its source path and explain the fictional example using only that note.
 
-Success requires that the tool reports a healthy index with no stale files, finds the sample by topic, and retrieves the canonical note `sample-paper.md` from the demo vault (not merely an answer from the model's general knowledge). Check the returned note against the local file `library/wiki/sample-paper.md`; it should describe three fictional servers and two acknowledgements. The preserved input is in `library/raw/sample-paper.md`. Do not substitute the server's in-memory `--synthetic` mode: that can test client discovery, but does not demonstrate retrieval from the indexed local note.
+Success requires that the tool reports a healthy index with no stale files, finds the sample by topic (the generated `index.md` may also match), and retrieves the canonical note `sample-paper.md` from the demo vault (not merely an answer from the model's general knowledge). Check the returned note against the local file `library/wiki/sample-paper.md`; it should describe three fictional servers and two acknowledgements. The preserved input is in `library/raw/sample-paper.md`. Do not substitute the server's in-memory `--synthetic` mode: that can test client discovery, but does not demonstrate retrieval from the indexed local note.
 
 If the tools aren't present, check the generated executable path and the two environment variables. If the index is stale, rebuild it in step 3. On the tagged wheel, if the client cannot pass the environment variables, stop and report the client/configuration issue rather than using main-branch-only options.
 
