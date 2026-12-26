@@ -1,13 +1,13 @@
 # LLM-Wiki Quickstart
 
-Use a separate folder for your notes. This repository is the framework, not the library. New users should start with the [v0.3.0 synthetic retrieval walkthrough](FIRST_RUN.md), which includes a verified release wheel, explicit sample and Cursor configuration.
+Use a separate folder for your notes. This repository is the framework, not the library. New users should start with the [v0.3.1 synthetic retrieval walkthrough](FIRST_RUN_v0.3.1.md), which includes a verified release wheel, explicit sample and Cursor configuration.
 
 ## 1) Install the framework
 
-For source installation of v0.3.0, check out the exact release tag in a new directory (not an existing checkout with local changes):
+For source installation of v0.3.1, check out the exact release tag in a new directory (not an existing checkout with local changes):
 
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/tkevyn11/kevllm-wiki.git
+git clone --branch v0.3.1 --depth 1 https://github.com/tkevyn11/kevllm-wiki.git
 cd kevllm-wiki
 ```
 
@@ -24,7 +24,7 @@ pip install -e ".[dev]"
 llm-wiki --help
 ```
 
-Base use without the dev tools is `pip install -e .`. Version 0.3.0 is **not on PyPI**: install the checksum-verified release wheel as shown in [First run](FIRST_RUN.md), or install this exact tagged checkout. Optional local OCR is the `ocr` extra: `pip install -e ".[ocr]"` from this checkout. PaddlePaddle 3.x is a separate engine and is not installed by that extra. OCR is not required for the commands below. See [EXTRACTION.md](EXTRACTION.md).
+Base use without the dev tools is `pip install -e .`. Version 0.3.1 is **not on PyPI**: install the checksum-verified release wheel as shown in [First run](FIRST_RUN_v0.3.1.md), or install this exact tagged checkout. Optional local OCR is the `ocr` extra: `pip install -e ".[ocr]"` from this checkout. PaddlePaddle 3.x is a separate engine and is not installed by that extra. OCR is not required for the commands below. See [EXTRACTION.md](EXTRACTION.md).
 
 ## 2) Create a workspace
 
