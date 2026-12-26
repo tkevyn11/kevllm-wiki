@@ -6,7 +6,7 @@ If you found KevLLM Wiki through Agensi, connecting and signing in to the Agensi
 
 ## 1. Install the exact released wheel
 
-Open PowerShell in a Windows desktop with Python 3.12 installed (Python 3.11 is also supported; substitute `-3.11` below). Create a fresh temporary folder; the commands deliberately stop if that folder already exists. No existing libraries are modified.
+Open PowerShell in a Windows desktop with Python 3.12 installed (Python 3.11 is also supported; substitute `-3.11` below). If the `py` launcher is unavailable but `uv` is installed, use `uv venv --python 3.12 .venv` instead of `py -3.12 -m venv .venv`; let uv install a managed Python only with your approval. Create a fresh temporary folder; the commands deliberately stop if that folder already exists. No existing libraries are modified.
 
 ```powershell
 $root = Join-Path $env:TEMP "kevllm-wiki-first-run"
@@ -26,7 +26,7 @@ if ($LASTEXITCODE -ne 0) { throw "Installation failed. Stop here." }
 & $cli --help
 ```
 
-The checksum is published in the [v0.3.1 release notes](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.1). The package is not on PyPI, although pip obtains dependencies from there. If the download or checksum fails, stop. Alternatively, install the exact `v0.3.1` Git tag using [Quickstart](QUICKSTART.md#1-install-the-framework). Do not assume that the newer development candidate 0.3.1 has the same command surface. Its explicit MCP path flags and doctor are not supported by the released 0.3.0 wheel.
+The checksum is published in the [v0.3.1 release notes](https://github.com/tkevyn11/kevllm-wiki/releases/tag/v0.3.1). The package is not on PyPI, although pip obtains dependencies from there. If the download or checksum fails, stop. Alternatively, install the exact `v0.3.1` Git tag using [Quickstart](QUICKSTART.md#1-install-the-framework). For v0.3.0 instructions, use [the historical first-run guide](FIRST_RUN.md).
 
 ## 2. Create the fictional library
 
@@ -76,7 +76,7 @@ Display a ready-to-use JSON configuration with actual absolute paths:
 @{ mcpServers = @{ "kevllm-wiki-demo" = @{ type="stdio"; command=$cli; args=@("mcp","--vault",$vault,"--index",$db) } } } | ConvertTo-Json -Depth 8
 ```
 
-In Cursor, add the generated server entry to the existing local MCP configuration (for example, the user-level `.cursor/mcp.json` or a disposable project configuration). Merge only this demo entry under `mcpServers`; do not replace existing servers. The generated JSON escapes Windows paths correctly. The v0.3.1 release supports explicit path flags. Reload Cursor or restart the server if required; confirm that the client discovers the four read-only tools: `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status`.
+In Cursor, use the disposable project’s `.cursor/mcp.json`; do not change global configuration for this test. Merge only this demo entry under `mcpServers`; do not replace existing servers. The generated JSON escapes Windows paths correctly. The v0.3.1 release supports explicit path flags. Reload Cursor or restart the server if required; confirm that the client discovers the four read-only tools: `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status`.
 
 ## 5. Verify the result
 
