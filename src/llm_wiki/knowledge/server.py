@@ -13,7 +13,9 @@ from mcp.types import ToolAnnotations
 from llm_wiki.knowledge import __version__
 from llm_wiki.knowledge.config import DEFAULT_CONFIG, Settings, load_settings
 from llm_wiki.knowledge import identity
-from llm_wiki.knowledge.index_store import assert_fts_capabilities, connect_readonly
+from llm_wiki.knowledge.index_store import (
+    IndexIntegrityError, assert_fts_capabilities, connect_readonly, probe_readonly_index,
+)
 from llm_wiki.knowledge.output_guard import OutputContext
 from llm_wiki.knowledge.search import QueryError
 from llm_wiki.knowledge.service import KnowledgeService, QueryTimeout, RetrievalBlocked
@@ -85,8 +87,11 @@ def open_service() -> Iterator[tuple[Settings, KnowledgeService | None]]:
         try:
             context = OutputContext.from_vault(settings.vault)
             connection = connect_readonly(index_path, context)
-        except ValueError:
-            log.warning("refusing to open the index: unsafe or unconfigured path")
+            probe_readonly_index(connection)
+        except (OSError, ValueError, sqlite3.Error, IndexIntegrityError):
+            log.warning("refusing to open the index: missing, unsafe or unreadable index")
+            if connection is not None:
+                connection.close()
             connection = None
     if connection is None:
         yield settings, None

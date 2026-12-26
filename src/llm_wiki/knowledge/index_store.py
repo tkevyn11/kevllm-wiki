@@ -302,11 +302,33 @@ def connect_readonly(path: Path, context: OutputContext) -> sqlite3.Connection:
     # O_RDONLY only: a 0o444 database or sidecar passes, and nothing is chmodded.
     _check_existing(ctx, planned, preflight, access="readonly")
     connection = sqlite3.connect(sqlite_readonly_uri(canonical), uri=True, timeout=30)
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA query_only=ON")
-    connection.execute("PRAGMA busy_timeout=30000")
-    connection.execute("PRAGMA foreign_keys=ON")
+    try:
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA query_only=ON")
+        connection.execute("PRAGMA busy_timeout=30000")
+        connection.execute("PRAGMA foreign_keys=ON")
+    except sqlite3.Error:
+        connection.close()
+        raise
     return connection
+
+
+def probe_readonly_index(connection: sqlite3.Connection) -> None:
+    """Check the index schema without reading note bodies or modifying the file."""
+    names = {
+        row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )
+    }
+    required = {"documents", "sections", "tags", "links", "skipped",
+                "renames", "meta", "sections_fts", "sections_tri"}
+    if not required.issubset(names):
+        raise IndexIntegrityError("index schema is incomplete")
+    version = connection.execute(
+        "SELECT value FROM meta WHERE key='schema_version'"
+    ).fetchone()
+    if version is None or version[0] != SCHEMA_VERSION:
+        raise IndexIntegrityError("index schema version is unsupported")
 
 
 def init_schema(connection: sqlite3.Connection) -> None:

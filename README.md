@@ -4,7 +4,8 @@
 
 kevllm-wiki keeps **Markdown + YAML frontmatter as the long-term source of truth**, with quality-gated document extraction, optional OCR, human review, linking, and validation. Since **v0.3.0**, it also provides a SQLite FTS5 index and **local read-only Model Context Protocol (MCP)** retrieval for Codex, Cursor, and other MCP-capable clients.
 
-> **Current release:** `v0.3.0`  
+> **Current published release:** `v0.3.0`  
+> **Development candidate:** `v0.3.1` (not published)  
 > **Status:** Generic framework plus read-only SQLite FTS5 MCP — **COMPLETE**  
 > **License:** MIT
 
@@ -75,45 +76,21 @@ Deleting `derived/` must never destroy canonical knowledge.
 
 ## Quickstart
 
-Clone/install the framework, then create your knowledge workspace in a **separate directory**.
+For a first run, follow the [v0.3.0 synthetic retrieval walkthrough](docs/FIRST_RUN.md). It uses the released, checksum-verified wheel, a disposable library, and a fictional note. No existing vault is needed.
 
-```bash
-git clone https://github.com/tkevyn11/kevllm-wiki.git
-cd kevllm-wiki
-python -m pip install -e .
-```
-
-Create a workspace:
-
-```bash
-mkdir my-knowledge
-cd my-knowledge
-llm-wiki init
-```
-
-Ingest and explore:
-
-```bash
-llm-wiki ingest path/to/sample-paper.md --extract
-llm-wiki list
-llm-wiki search "distributed systems"
-llm-wiki check
-llm-wiki lint
-```
-
-See the full [Quickstart](docs/QUICKSTART.md).
+See the [Quickstart](docs/QUICKSTART.md) for source installation and normal library operations. Keep your knowledge workspace in a **separate directory** from the framework checkout.
 
 ---
 
 ## MCP quickstart (v0.3.0)
 
-Install the package from a checkout (or install the published 0.3.0 package using your preferred distribution method). Index an existing Markdown/Obsidian vault into a database **outside that vault**:
+Install the [v0.3.0 release wheel](docs/FIRST_RUN.md) or use the exact `v0.3.0` tag. This release is not on PyPI. Index an existing Markdown/Obsidian vault into a database **outside that vault**:
 
 ```bash
 llm-wiki index --vault /path/to/vault --db /path/to/wiki.sqlite
 ```
 
-Start the local stdio MCP server with the same vault and index:
+For a CLI-created library, use its `wiki/` directory as the vault, not the library root containing `raw/`. Start the local stdio MCP server with the same vault and index:
 
 ```bash
 export LLM_WIKI_VAULT=/path/to/vault
@@ -124,6 +101,8 @@ llm-wiki mcp
 In PowerShell, set the environment variables with `$env:LLM_WIKI_VAULT` and `$env:LLM_WIKI_INDEX`. Configure your MCP client to launch `llm-wiki mcp` with those environment variables. The server advertises four read-only tools and **does not rebuild the index automatically**; run `llm-wiki index` again after changes (or schedule an incremental refresh separately).
 
 A verified allowlist-based subset can be created with `llm-wiki replica`. For full CLI arguments, Codex/Cursor examples, exclusion rules, and SQLite requirements, see **[MCP setup](docs/MCP.md)**.
+
+The 0.3.1 candidate adds explicit local MCP path flags and `llm-wiki doctor`; see [candidate release notes](docs/RELEASE_NOTES_v0.3.1.md). Do not install an unreleased tag or wheel URL.
 
 ## Quality-gated ingestion
 

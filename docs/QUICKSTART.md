@@ -1,10 +1,17 @@
 # LLM-Wiki Quickstart
 
-Use a separate folder for your notes. This repository is the framework, not the library.
+Use a separate folder for your notes. This repository is the framework, not the library. New users should start with the [v0.3.0 synthetic retrieval walkthrough](FIRST_RUN.md), which includes a verified release wheel, explicit sample and Cursor configuration.
 
 ## 1) Install the framework
 
-From the framework checkout:
+For source installation of v0.3.0, check out the exact release tag in a new directory (not an existing checkout with local changes):
+
+```bash
+git clone --branch v0.3.0 --depth 1 https://github.com/tkevyn11/kevllm-wiki.git
+cd kevllm-wiki
+```
+
+From that checkout:
 
 ```bash
 python -m venv .venv
@@ -17,11 +24,12 @@ pip install -e ".[dev]"
 llm-wiki --help
 ```
 
-Base use without the dev tools is `pip install -e .`. A published install is `pip install llm-wiki`. Optional local OCR is the `ocr` extra: `pip install -e ".[ocr]"` from this checkout, or `pip install "llm-wiki[ocr]"` for the published package. PaddlePaddle 3.x is a separate engine and is not installed by that extra. OCR is not required for the commands below. See [EXTRACTION.md](EXTRACTION.md).
+Base use without the dev tools is `pip install -e .`. Version 0.3.0 is **not on PyPI**: install the checksum-verified release wheel as shown in [First run](FIRST_RUN.md), or install this exact tagged checkout. Optional local OCR is the `ocr` extra: `pip install -e ".[ocr]"` from this checkout. PaddlePaddle 3.x is a separate engine and is not installed by that extra. OCR is not required for the commands below. See [EXTRACTION.md](EXTRACTION.md).
 
 ## 2) Create a workspace
 
 ```bash
+cd ..
 mkdir my-knowledge
 cd my-knowledge
 llm-wiki init
@@ -31,8 +39,10 @@ llm-wiki init
 
 ## 3) Ingest a local file
 
+Download or copy the fictional [sample-paper.md](examples/sample-paper.md) into a separate local folder first, and replace the example path below. Ingest it once.
+
 ```bash
-llm-wiki ingest path/to/sample-paper.md
+llm-wiki ingest /absolute/path/to/sample-paper.md
 llm-wiki list
 llm-wiki search "distributed systems"
 ```
@@ -69,10 +79,10 @@ The library flag is uppercase `-C` / `--library`. `-c` is not accepted.
 The keyword `search` command does not use SQLite. The FTS5 index is a separate cache, and it must not live inside the vault:
 
 ```bash
-llm-wiki index --vault . --db ../wiki.sqlite --rebuild
+llm-wiki index --vault wiki --db ../wiki.sqlite --rebuild
 ```
 
-Set `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX`, then run `llm-wiki mcp`. The tools are `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status`. See [MCP.md](MCP.md).
+Run the index command from your initialized library root. Index **only `wiki/`**, not `.`: the latter may include raw and canonical copies and duplicate note IDs. Set `LLM_WIKI_VAULT` to the absolute path of `wiki/` and `LLM_WIKI_INDEX` to the absolute path of the database, then run `llm-wiki mcp`. The tools are `search_knowledge`, `get_note`, `search_by_topic`, and `get_knowledge_status`. See [MCP.md](MCP.md).
 
 ## If something fails
 

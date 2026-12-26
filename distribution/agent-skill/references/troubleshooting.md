@@ -15,7 +15,7 @@ Ask before retrying a command that writes files.
 
 ## MCP reports `index_missing`
 
-The server does not create the database. Check whether the client passed vault and index paths. `llm-wiki doctor --vault PATH --index PATH` prints the resolved paths and document count. If `reason` is `paths_unconfigured`, set `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX` or start MCP with `--vault` and `--index`. If `reason` is `index_file_missing`, run `llm-wiki index`.
+The server does not create the database. In pinned software 0.3.0 check whether the client passed both `LLM_WIKI_VAULT` and `LLM_WIKI_INDEX`, and verify the database exists at that path. If absent, ask before running `llm-wiki index`. The development candidate 0.3.1 adds explicit path flags and doctor, but neither is available in the 0.3.0 wheel.
 
 ## Search finds nothing
 

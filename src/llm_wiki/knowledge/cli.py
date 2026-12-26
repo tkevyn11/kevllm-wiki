@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from llm_wiki.knowledge.index_store import (
     assert_fts_capabilities,
     connect_readonly,
     index_vault,
+    probe_readonly_index,
 )
 from llm_wiki.knowledge.output_guard import OutputContext, manual_index_set, preflight_outputs
 from llm_wiki.knowledge.runlock import WriterLock
@@ -151,14 +153,21 @@ def main_doctor(argv: list[str] | None = None) -> int:
         try:
             context = OutputContext.from_vault(settings.vault)
             connection = connect_readonly(settings.index_path, context)
-        except (OSError, ValueError) as exc:
-            report["open_error"] = type(exc).__name__
-        else:
             try:
+                probe_readonly_index(connection)
                 report["documents"] = connection.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
                 report["index_missing"] = False
             finally:
                 connection.close()
+        except (OSError, ValueError, sqlite3.Error, IndexIntegrityError) as exc:
+            report["open_error"] = type(exc).__name__
+    if report["index_missing"]:
+        if not report["vault_configured"] or not report["index_configured"]:
+            report["reason"] = "paths_unconfigured"
+        elif not report["index_exists"]:
+            report["reason"] = "index_file_missing"
+        else:
+            report["reason"] = "index_unreadable"
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["index_missing"] is False else 1
 

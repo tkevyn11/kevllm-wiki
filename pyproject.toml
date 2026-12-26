@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-wiki"
-version = "0.3.0"
+version = "0.3.1"
 description = "Local-first CLI knowledge library with a read-only SQLite FTS5 MCP server"
 readme = "README.md"
 requires-python = ">=3.11"
