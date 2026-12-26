@@ -11,7 +11,7 @@ Indexing and serving are separate processes. The server does not refresh the dat
 | Python | 3.11 or 3.12. Package metadata allows `>=3.11`. |
 | OS | Windows and Linux. Windows was exercised in this release's local test run. Linux is covered by the repository CI job on `ubuntu-latest`. |
 | SQLite | The interpreter's `sqlite3` module must include FTS5 with the `porter unicode61` tokenizer and the `trigram` tokenizer. CPython official builds include both. `llm-wiki mcp` exits with status 2 when either tokenizer is missing. |
-| Install | [Checksum-verified v0.3.0 wheel](FIRST_RUN.md), or `python -m pip install -e .` at the exact `v0.3.0` tag. Not on PyPI. |
+| Install | [Checksum-verified v0.3.1 wheel](FIRST_RUN_v0.3.1.md), or `python -m pip install -e .` at the exact `v0.3.1` tag. Not on PyPI. |
 
 The index is a cache. Deleting the `.sqlite` file and its `-wal` / `-shm` sidecars drops that cache. It is ordinary deletion, not secure erasure.
 
@@ -75,7 +75,7 @@ llm-wiki mcp
 
 `KEVBRAIN_VAULT`, `KEVBRAIN_INDEX`, and `KEVBRAIN_CONFIG` are accepted aliases for existing private launchers.
 
-**Version 0.3.1 candidate only:** explicit `mcp --vault ... --index ...` flags, `doctor` and detailed status reasons below are not in the v0.3.0 tagged wheel. Released v0.3.0 users must use the environment variables above; see the [Windows Cursor walkthrough](FIRST_RUN.md). Some MCP clients start the process without the configured environment table. Pass the same paths as CLI flags so retrieval does not depend on that table:
+**Version 0.3.1:** explicit `mcp --vault ... --index ...` flags, `doctor` and detailed status reasons below are not in the v0.3.0 tagged wheel. Released v0.3.0 users must use the environment variables above; see the [Windows Cursor walkthrough](FIRST_RUN.md). Some MCP clients start the process without the configured environment table. Pass the same paths as CLI flags so retrieval does not depend on that table:
 
 ```bash
 llm-wiki mcp --vault /path/to/vault --index /path/to/wiki.sqlite
@@ -98,7 +98,7 @@ Results include status and an evidence note. Draft, review, and deferred notes c
 
 ## Codex
 
-The following command-line flag configuration is for the v0.3.1 candidate. For the released v0.3.0 wheel, use `args = ["mcp"]` plus the environment table shown below. The release's Codex configuration is documented but was not desktop-tested.
+The following command-line flag configuration is for the v0.3.1 release. For the released v0.3.0 wheel, use `args = ["mcp"]` plus the environment table shown below. The release's Codex configuration is documented but was not desktop-tested.
 
 Add a server to the user's Codex config. Replace the paths. Do not point this at a vault you do not intend the model to read.
 
@@ -116,7 +116,7 @@ If `llm-wiki` is not on `PATH`, set `command` to the virtualenv interpreter and 
 
 ## Cursor
 
-The configuration below uses v0.3.1 candidate arguments. For the released v0.3.0 wheel, use the environment-only [Windows Cursor configuration](FIRST_RUN.md#4-connect-cursor-to-the-local-server). Do not pass the v0.3.1-only flags to the tagged wheel.
+The configuration below uses v0.3.1 release arguments. For the released v0.3.0 wheel, use the environment-only [Windows Cursor configuration](FIRST_RUN.md#4-connect-cursor-to-the-local-server). Do not pass the v0.3.1-only flags to the tagged wheel.
 
 ```json
 {
